@@ -24,7 +24,7 @@
 └── README.md
 ```
 
-站点为纯静态 HTML/CSS，无数据库、无构建步骤，可直接托管在 GitHub Pages、Gitee Pages 或任意静态服务器。
+站点为纯静态 HTML/CSS，无数据库、无构建步骤，现已托管在 GitHub Pages：https://uniquesdaw.github.io/labor-notes/。
 
 ## 本地预览
 
@@ -36,33 +36,22 @@ python -m http.server 8000
 
 浏览器打开 `http://localhost:8000`。
 
-## 发布到 GitHub Pages
+## 已发布
 
-1. 在 GitHub 新建一个空仓库，例如 `labor-notes`。
-2. 在站点根目录执行：
+站点已发布到 GitHub Pages：
+
+- 主页：https://uniquesdaw.github.io/labor-notes/
+- 仓库：https://github.com/uniquesdaw/labor-notes
+
+以后更新内容时，在站点根目录执行：
 
 ```bash
-git init
 git add .
-git commit -m "劳动教育：个人劳动纪实主页"
-git branch -M main
-git remote add origin https://github.com/<你的用户名>/labor-notes.git
-git push -u origin main
+git commit -m "更新劳动纪实主页"
+git push
 ```
 
-3. 打开仓库的 **Settings → Pages**，在 **Build and deployment** 中选择：
-   - Source：`Deploy from a branch`
-   - Branch：`main`，目录 `/ (root)`
-4. 保存后等待一两分钟，访问 `https://<你的用户名>.github.io/labor-notes/`。
-
-如果使用 Linux 虚拟机或服务器，先安装 git：
-
-```bash
-sudo apt update
-sudo apt install -y git
-```
-
-其余命令相同。也可以先在 Linux 中 `git clone` 仓库，再复制本目录内容后提交推送。
+GitHub Pages 会自动重新构建。当前部署由 Windows 端推送到 GitHub，GitHub Pages 在云端完成发布；如果课程要求 Linux 操作记录，可以在 Linux 中 `git clone` 仓库后修改、提交并推送。
 
 ## 隐私说明
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>把主页搭起来：一次建站劳动 · 刘忆佳的劳动纪实</title>
-  <meta name="description" content="把观影总结、数据清洗和建站过程整理成个人劳动纪实主页，并准备发布到 GitHub Pages。">
+  <meta name="description" content="把观影总结、数据清洗和建站过程整理成个人劳动纪实主页，并发布到 GitHub Pages。">
   <meta name="theme-color" content="#f6f1e7">
   <meta property="og:title" content="把主页搭起来：一次建站劳动">
   <meta property="og:description" content="从零散的作业，到一个可以被访问、被回顾的劳动纪实主页。">
@@ -45,7 +45,7 @@
       <p class="dek">一次建站劳动：从零散的作业，到一个可以被访问、被回顾的劳动纪实主页。</p>
       <div class="page-meta">
         <span>2026.12</span>
-        <span>已搭建 · 待发布</span>
+        <span>已上线</span>
         <span>刘忆佳</span>
       </div>
     </div>
@@ -64,17 +64,18 @@
         <li>整理数据清洗记录、对比表和关键数字</li>
         <li>完成首页、观影、数据劳动、建站记录、关于五个页面</li>
         <li>统一版式与配色，检查桌面和手机布局、导航与链接</li>
+        <li>推送到 GitHub Pages 并上线</li>
       </ul>
 
-      <h2>还差最后一步</h2>
-      <p>站点是纯静态 HTML/CSS，不需要数据库，也不需要构建工具。把它推到 GitHub，再开启 Pages，就能得到一个公开地址。下面是在 Linux 环境里也可以直接使用的命令：</p>
+      <h2>发布到 GitHub Pages</h2>
+      <p>站点是纯静态 HTML/CSS，不需要数据库，也不需要构建工具。它已经推到 GitHub 并开启 Pages，公开地址是 <a href="https://uniquesdaw.github.io/labor-notes/">https://uniquesdaw.github.io/labor-notes/</a>。下面这些命令是这次发布使用的操作，在 Linux 环境里同样适用：</p>
       <pre><code>git init
 git add .
 git commit -m "劳动教育：个人劳动纪实主页"
 git branch -M main
-git remote add origin https://github.com/&lt;你的用户名&gt;/labor-notes.git
+git remote add origin https://github.com/uniquesdaw/labor-notes.git
 git push -u origin main</code></pre>
-      <p>如果是在 Linux 虚拟机或服务器上操作，先确认已安装 git（例如 <code>sudo apt install -y git</code>），后续命令与上面相同。推送完成后，在 GitHub 仓库的 <strong>Settings → Pages</strong> 中选择 <code>main</code> 分支根目录，保存后即可访问主页。</p>
+      <p>如果是在 Linux 虚拟机或服务器上操作，先确认已安装 git（例如 <code>sudo apt install -y git</code>），后续命令与上面相同。发布时已在 GitHub 仓库的 <strong>Settings → Pages</strong> 中选择 <code>main</code> 分支根目录。</p>
 
       <div class="callout">
         <p>主页不是作业的终点，而是劳动的记录方式。</p>
@@ -87,7 +88,6 @@ git push -u origin main</code></pre>
 
       <h2>下一步</h2>
       <ul class="checklist">
-        <li class="pending">把站点推送到 GitHub Pages，拿到公开地址</li>
         <li class="pending">补上 Linux 环境下的发布记录与截图</li>
         <li class="pending">继续接入后续课时的劳动实践与思考</li>
         <li class="pending">如果课程需要，再增加作业文档的下载入口</li>
