@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>96,399 行脏数据，与一次有判断的清洗 · 刘忆佳的劳动纪实</title>
+  <meta name="description" content="用 Pandas 清洗上海餐饮数据的完整过程，以及人工、Excel、Pandas 三种劳动方式的对比。">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta property="og:title" content="96,399 行脏数据，与一次有判断的清洗">
+  <meta property="og:description" content="人工、Excel、Pandas 不是三种按钮，而是三种劳动组织方式。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><i></i></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="机器之外 首页">
+        <span class="brand-mark" aria-hidden="true">劳</span>
+        <span class="brand-text">
+          <span class="brand-name">机器之外</span>
+          <span class="brand-sub">LABOR NOTES · 2026</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">菜单</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="viewing-summary.html">观影</a></li>
+          <li><a href="python-cleaning.html" aria-current="page">数据劳动</a></li>
+          <li><a href="building-this-site.html">建站记录</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <p class="eyebrow">中间课时 · 数据劳动</p>
+      <h1>96,399 行脏数据，与一次有判断的清洗</h1>
+      <p class="dek">人工、Excel、Pandas 不是三种按钮，而是三种劳动组织方式。</p>
+      <div class="page-meta">
+        <span>2026.12.14</span>
+        <span>Python · Pandas</span>
+        <span>刘忆佳</span>
+      </div>
+    </div>
+
+    <article class="article-wrap article-body">
+      <p class="lead">《上海餐饮数据.csv》是一份真实的脏数据：九万多行，混着重复门店、缺失字段、用 0 表示的“没评分”，还有落在上海之外的坐标。清洗之前，我先要回答一个问题：这些“脏”到底是谁的定义？</p>
+
+      <div class="stats" aria-label="数据清洗关键数字">
+        <div class="stat"><strong>96,399</strong><span>原始行数</span></div>
+        <div class="stat"><strong>64,028</strong><span>最终行数</span></div>
+        <div class="stat"><strong>18,714</strong><span>整行重复</span></div>
+        <div class="stat"><strong>17,703</strong><span>含 0 分伪缺失行</span></div>
+      </div>
+
+      <h2>先看清问题</h2>
+      <p>课件中的数据画像是 96,398 行 × 12 列；实际读取为 96,399 行 × 11 列，差异来自文件版本。以下统计以实际读取为准。</p>
+      <ul>
+        <li><strong>重复</strong>：整行完全重复 18,714 条；按“类别＋行政区＋Lng＋Lat”判定同店重复，又有 13,531 条。</li>
+        <li><strong>缺失</strong>：类别缺失 141 条，行政区缺失 144 条；“评级”列整列为空。</li>
+        <li><strong>伪缺失</strong>：口味、环境、服务中的 0 不是“最低分”，而是没有评分；涉及 17,703 行。</li>
+        <li><strong>越界</strong>：有 11 条坐标超出上海正常范围。</li>
+        <li><strong>无用列</strong>：“城市”列全部是“上海市”，没有区分意义。</li>
+      </ul>
+
+      <div class="bars" aria-label="清洗前后行数变化">
+        <div class="bar-row">
+          <span class="bar-label">原始</span>
+          <div class="bar-track"><div class="bar-fill red" style="width: 100%">96,399</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">去重后</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 66.55%">64,154</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">补缺后</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 66.43%">64,037</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">最终</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 66.42%">64,028</div></div>
+        </div>
+      </div>
+
+      <h2>六步，把规则写进脚本</h2>
+      <ol>
+        <li><strong>读取探查</strong>：读入 CSV，复制副本，查看行列、列名、缺失与样本。原始形状为 96,399 × 11。</li>
+        <li><strong>清理无用列</strong>：删除全空“评级”和常量“城市”，对行政区去除首尾空格，得到 96,399 × 9。</li>
+        <li><strong>处理重复</strong>：先删整行重复，再按业务字段判重并保留首条；剩余 64,154 行。</li>
+        <li><strong>缺失与伪缺失</strong>：删除类别、行政区缺失行 117 条；口味、环境、服务的 0 先转 NaN，再用非零中位数 7.3、7.2、7.3 填充；剩余 64,037 行。</li>
+        <li><strong>异常坐标</strong>：只保留 Lng 120.85—122.12、Lat 30.68—31.88 范围内的记录，删除 9 条。</li>
+        <li><strong>导出与自检</strong>：导出 CSV 与 XLSX，CSV 使用 <code>utf-8-sig</code> 防止中文乱码；最终 64,028 × 9，关键字段无缺失、业务字段无重复、坐标全部在范围内。</li>
+      </ol>
+
+      <h2>三种劳动方式，差在哪里</h2>
+      <p>同样一份脏数据，纯人工、Excel 和 Pandas 三种处理方式并不只是“工具不同”，它们对应着不同的劳动组织方式。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>纯人工</th>
+              <th>Excel</th>
+              <th>Pandas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>认识数据</td>
+              <td>逐行翻看，靠记忆和肉眼</td>
+              <td>筛选、条件格式，直观但逐列操作</td>
+              <td><code>shape</code> / <code>head</code> / <code>info</code> / <code>isnull</code>，一次看清</td>
+            </tr>
+            <tr>
+              <td>判重</td>
+              <td>两两比对，数据量大时极易漏</td>
+              <td>删除重复直观；多字段判重较繁琐</td>
+              <td><code>subset</code> 指定业务字段，规则明确</td>
+            </tr>
+            <tr>
+              <td>批量填充</td>
+              <td>逐个计算、逐个填写，标准难统一</td>
+              <td>公式拖拽，容易错位</td>
+              <td>整列中位数填充，规则统一</td>
+            </tr>
+            <tr>
+              <td>大数据量</td>
+              <td>96,399 行基本难以完成</td>
+              <td>易卡顿，误操作风险高</td>
+              <td>批量运行稳定，可重复执行</td>
+            </tr>
+            <tr>
+              <td>复用与追溯</td>
+              <td>难复用，过程凭记忆</td>
+              <td>换一批数据要重做</td>
+              <td>脚本即记录，可检查、可复现</td>
+            </tr>
+            <tr>
+              <td>判断责任</td>
+              <td>人</td>
+              <td>人</td>
+              <td>人定规则、人审结果</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>自动化替代动作，不替代判断</h2>
+      <p>这次清洗让我具体地看到：自动化替代的是动作，不是责任。把 18,714 条完全重复的记录删掉、把 13,531 条同店重复合并，机器可以瞬间完成；但“什么算同一家店”“0 分到底是没评分还是评分就是 0”“经纬度范围为什么取这个区间”，都要由人先定义。规则一旦定错，代码只会更快地重复错误。</p>
+      <p>人工、Excel、Pandas 是三种不同形态的劳动。人工逐行核对灵活，但 9 万多行根本看不过来，疲劳后容易漏；Excel 适合小样本临时查看，条件格式、删除重复很直观，但多字段判重和批量填充步骤容易丢失，换一批数据就要重做；Pandas 前期学习成本最高，却能把规则写成可复用、可检查的脚本，同一批数据可以反复运行，结果能够追溯。工具并没有让人“不劳动”，而是把劳动从重复点击转移到方案设计、规则校验和结果审核上。</p>
+
+      <pre><code>series = df_clean["口味"].replace(0, np.nan)
+df_clean["口味"] = series.fillna(series.median())</code></pre>
+      <p>0 不是最小的评分，而是没有评分。这个判断先由人做出，代码才执行。</p>
+
+      <div class="callout">
+        <p>对我来说，写脚本不是“让机器替我完成作业”，而是先把问题想清楚，再用代码把判断固定下来。</p>
+        <cite>——数据清洗劳动体会</cite>
+      </div>
+
+      <p>导出前的自检、中位数的选择、异常坐标的处理，都是人的劳动。AI 时代，工具会越来越强，但定义问题、判断结果、承担后果仍然是人不可替代的部分。</p>
+
+      <h2>留下的文件</h2>
+      <ul>
+        <li><code>data_cleaning.py</code>：可运行脚本，打印每一步的行数变化，并在结束时自检。</li>
+        <li><code>上海餐饮_清洗后.csv</code>：最终 64,028 × 9，中文编码为 <code>utf-8-sig</code>。</li>
+        <li><code>上海餐饮_清洗后.xlsx</code>：同名 Excel 版本。</li>
+        <li><code>Python数据清洗_劳动对比报告.docx</code>：含完整过程、对比表与劳动体会。</li>
+      </ul>
+
+      <nav class="post-nav" aria-label="文章导航">
+        <a href="viewing-summary.html">
+          <span>上一篇</span>
+          <strong>← 机器之外：劳动的价值如何在协作中生成</strong>
+        </a>
+        <a class="next" href="building-this-site.html">
+          <span>下一篇</span>
+          <strong>把主页搭起来：一次建站劳动 →</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">机器之外 · 刘忆佳的劳动纪实</div>
+        <div class="footer-meta">《劳动教育》课程过程性成果 · 2026</div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">首页</a>
+        <a href="viewing-summary.html">观影总结</a>
+        <a href="../about.html">关于</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

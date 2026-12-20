@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>把主页搭起来：一次建站劳动 · 刘忆佳的劳动纪实</title>
+  <meta name="description" content="把观影总结、数据清洗和建站过程整理成个人劳动纪实主页，并准备发布到 GitHub Pages。">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta property="og:title" content="把主页搭起来：一次建站劳动">
+  <meta property="og:description" content="从零散的作业，到一个可以被访问、被回顾的劳动纪实主页。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><i></i></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="机器之外 首页">
+        <span class="brand-mark" aria-hidden="true">劳</span>
+        <span class="brand-text">
+          <span class="brand-name">机器之外</span>
+          <span class="brand-sub">LABOR NOTES · 2026</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">菜单</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="viewing-summary.html">观影</a></li>
+          <li><a href="python-cleaning.html">数据劳动</a></li>
+          <li><a href="building-this-site.html" aria-current="page">建站记录</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <p class="eyebrow">后续课时 · 建站记录</p>
+      <h1>把主页搭起来</h1>
+      <p class="dek">一次建站劳动：从零散的作业，到一个可以被访问、被回顾的劳动纪实主页。</p>
+      <div class="page-meta">
+        <span>2026.12</span>
+        <span>已搭建 · 待发布</span>
+        <span>刘忆佳</span>
+      </div>
+    </div>
+
+    <article class="article-wrap article-body">
+      <p class="lead">这门课的成绩判定是博客主页。它不只是存放作业的网盘，而是把观影、数据清洗、建站串成一条线的过程性成果。每次提交都在主页上留下一个入口，回看时能看到自己怎么想、怎么做、怎么改。</p>
+
+      <h2>为什么是主页</h2>
+      <p>作业交给老师之后，很容易变成一个不会再打开的文档。主页不一样：它有一个地址，有一个首页，能把不同时间的劳动放在同一条线上。观影总结回答“我怎么看劳动”，数据清洗回答“我怎么动手”，建站记录回答“我怎么把过程留下来”。</p>
+      <p>所以这个站没有做成堆满装饰的展示页，而是尽量让文字、数字和过程自己说话。页面上的每一个数字，都能在作业文档或脚本里找到出处。</p>
+
+      <h2>已经完成的</h2>
+      <ul class="checklist">
+        <li>确定主题：机器之外，三次劳动</li>
+        <li>整理 573 字观影总结，并拆出三类劳动观察表</li>
+        <li>整理数据清洗记录、对比表和关键数字</li>
+        <li>完成首页、观影、数据劳动、建站记录、关于五个页面</li>
+        <li>统一版式与配色，检查桌面和手机布局、导航与链接</li>
+      </ul>
+
+      <h2>还差最后一步</h2>
+      <p>站点是纯静态 HTML/CSS，不需要数据库，也不需要构建工具。把它推到 GitHub，再开启 Pages，就能得到一个公开地址。下面是在 Linux 环境里也可以直接使用的命令：</p>
+      <pre><code>git init
+git add .
+git commit -m "劳动教育：个人劳动纪实主页"
+git branch -M main
+git remote add origin https://github.com/&lt;你的用户名&gt;/labor-notes.git
+git push -u origin main</code></pre>
+      <p>如果是在 Linux 虚拟机或服务器上操作，先确认已安装 git（例如 <code>sudo apt install -y git</code>），后续命令与上面相同。推送完成后，在 GitHub 仓库的 <strong>Settings → Pages</strong> 中选择 <code>main</code> 分支根目录，保存后即可访问主页。</p>
+
+      <div class="callout">
+        <p>主页不是作业的终点，而是劳动的记录方式。</p>
+        <cite>——建站记录</cite>
+      </div>
+
+      <h2>为什么保持简单</h2>
+      <p>没有用大型框架，也没有接数据库。原因有两个：一是课程的重点是“劳动的过程”，不是堆技术栈；二是纯静态页面容易维护，老师能直接打开，自己以后也能改。真正的劳动在整理、命名、检查链接和核对数字上，而不是在安装依赖上。</p>
+      <p>站点只公开姓名、班级和课程内容；学号、手机号等个人信息留在提交给老师的作业文档里，不放进公开页。这是建站时就要做的判断。</p>
+
+      <h2>下一步</h2>
+      <ul class="checklist">
+        <li class="pending">把站点推送到 GitHub Pages，拿到公开地址</li>
+        <li class="pending">补上 Linux 环境下的发布记录与截图</li>
+        <li class="pending">继续接入后续课时的劳动实践与思考</li>
+        <li class="pending">如果课程需要，再增加作业文档的下载入口</li>
+      </ul>
+
+      <nav class="post-nav" aria-label="文章导航">
+        <a href="python-cleaning.html">
+          <span>上一篇</span>
+          <strong>← 96,399 行脏数据，与一次有判断的清洗</strong>
+        </a>
+        <a class="next" href="../about.html">
+          <span>下一页</span>
+          <strong>关于这个主页 →</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">机器之外 · 刘忆佳的劳动纪实</div>
+        <div class="footer-meta">《劳动教育》课程过程性成果 · 2026</div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">首页</a>
+        <a href="viewing-summary.html">观影总结</a>
+        <a href="python-cleaning.html">数据劳动</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>
